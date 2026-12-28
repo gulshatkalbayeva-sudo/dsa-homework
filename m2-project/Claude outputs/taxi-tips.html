@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="light">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Чаевые в такси</title>
+<meta name="claude:search" content="Страница на русском с объяснением трёх гипотез о такси Нью-Йорка за март 2019: тариф и боро, чаевые и цвет такси, регрессия с контролем тарифа. Показывает схему связи гипотез, графики и общий вывод. Пиксельный стиль: кремовые блоки с чёрной рамкой, лоскутная полоса, котики и такси.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Handjet:wght@700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--page:#fff;--paper:#fdf8ec;--ink:#1c1612;--soft:#6e6257;--line:#1c1612;--hair:#d8c49a;--btn:#d8deb2;--accent:#5f7a38;--accentInk:#fbf8f1;--accentText:#566e30;--tint:#e6edd2;--red:#c9354a;--ycab:#e6b43a;--gcab:#6a8540;--pix:Handjet,Nunito,Arial,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:12px;scroll-behavior:smooth}
+body{margin:0;background:var(--page);color:var(--ink);font:16px/1.5 Nunito,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:var(--pix);margin:0;text-wrap:balance}h2{font-weight:700;font-size:42px;line-height:1;margin-bottom:10px}h3{font:800 18px/1.3 Nunito,Arial,sans-serif}
+p{margin:0 0 10px;max-width:68ch}p:last-child{margin-bottom:0}
+.px{display:block;shape-rendering:crispEdges}
+.box{border:2px solid var(--line);background:var(--paper);padding:16px 18px;margin-bottom:16px}
+.soft{color:var(--soft);font-size:14px}
+:focus-visible{outline:2px dashed var(--accentText);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<style>
+.strip{position:fixed;left:0;top:0;bottom:0;width:clamp(120px,17vw,240px);display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:clamp(60px,8.5vw,120px);gap:3px;padding-right:3px;overflow:hidden;filter:saturate(.85)}
+.patch{display:grid;place-items:center;overflow:hidden}.patch .px{width:62%;filter:drop-shadow(2px 2px 0 rgba(0,0,0,.2))}
+.stitch{outline:1.5px dashed rgba(255,250,235,.55);outline-offset:-5px}
+.sage{background:repeating-linear-gradient(0deg,transparent 0 10px,rgba(255,255,255,.25) 10px 13px),repeating-linear-gradient(90deg,transparent 0 10px,rgba(60,50,40,.22) 10px 13px) #899c74}
+.rose{background:repeating-linear-gradient(0deg,transparent 0 12px,rgba(60,30,30,.25) 12px 16px),repeating-linear-gradient(90deg,transparent 0 12px,rgba(255,240,240,.25) 12px 16px) #b98088}
+.dots{background:#2c3248 radial-gradient(#f3ecdd 2.2px,transparent 2.6px) 0 0/14px 14px}
+.cream{background:radial-gradient(#7a5a43 1.6px,transparent 2px) 0 0/12px 12px,radial-gradient(#7a5a43 1.6px,transparent 2px) 6px 6px/12px 12px,#f4ead6}
+.check{background:#efe4cc conic-gradient(#3a3a44 25%,transparent 0 50%,#3a3a44 0 75%,transparent 0) 0 0/16px 16px}
+.cab{background:#e6b43a conic-gradient(#2a2a33 25%,transparent 0 50%,#2a2a33 0 75%,transparent 0) 0 50%/16px 16px repeat-x}
+.canvas{background:#e3d5b5 repeating-linear-gradient(0deg,rgba(90,70,50,.08) 0 1px,transparent 1px 3px)}
+.wrap{margin-left:clamp(120px,17vw,240px);padding:28px 20px 60px}.in{max-width:940px;margin:0 auto}
+.brand{display:flex;align-items:flex-end;justify-content:space-between;gap:14px}
+h1{font-weight:700;font-size:clamp(56px,10vw,108px);line-height:.85}
+.at{margin:8px 0 14px;font-weight:700;color:var(--accentText)}.at span{color:var(--soft);font-weight:400}
+.cup{width:clamp(62px,9vw,92px);flex:none}
+nav{display:flex;gap:6px;border:1px solid var(--line);border-bottom:0;padding:10px}
+nav a{flex:1 1 0;min-height:44px;display:grid;place-items:center;border:1px solid var(--line);background:var(--btn);color:var(--ink);font:800 16px Nunito,Arial,sans-serif;text-decoration:none;transition:.25s}
+nav a:hover{background:var(--accent);color:var(--accentInk)}
+main{border:1px solid var(--line);padding:16px;background:var(--page) repeating-linear-gradient(0deg,transparent 0 23px,rgba(120,100,70,.09) 23px 24px)}
+@media(max-width:700px){.strip{position:relative;width:100%;height:64px;grid-template-columns:repeat(6,1fr);grid-auto-rows:64px;padding:0}.strip .px{width:auto;height:44px;max-width:80%}.wrap{margin-left:0;padding:18px 10px 40px}main{padding:10px}nav{padding:6px;gap:4px}nav a{font-size:15px}.box{padding:14px 12px}}
+</style>
+<div class="strip" id="strip" aria-hidden="true"></div>
+<div class="wrap"><div class="in">
+<header><div class="brand"><h1>чаевые в такси</h1><div class="cup" data-px="cup"></div></div>
+<p class="at">@ нью-йорк, март 2019 <span>· 6 359 поездок после очистки</span></p></header>
+<nav aria-label="Разделы"><a href="#link">связь</a><a href="#h1">H1</a><a href="#h2">H2</a><a href="#h3">H3</a><a href="#end">вывод</a></nav>
+<main>
+
+<style>
+.q{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center;background:var(--tint)}.q .cat{width:96px}.q b{font:700 36px/1 var(--pix);display:block;margin-bottom:6px}
+.map{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}
+.st{border:2px solid var(--line);background:var(--page);box-shadow:4px 4px 0 var(--line);color:var(--ink);text-decoration:none;display:flex;flex-direction:column;transition:.15s}
+a.st:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--line)}
+.st .bar{height:16px;border-bottom:2px solid var(--line)}.st .bd{padding:12px 14px}
+.st em{font:800 15px Nunito,Arial,sans-serif;color:var(--accentText)}.st h3{margin:2px 0 6px}
+.w{grid-column:1/-1}
+.ar{display:flex;flex-direction:column;align-items:center;text-align:center;padding:12px 6px 8px;font-weight:700;font-size:15px;line-height:1.3;gap:6px}
+.ar .px{width:22px;color:var(--ink)}
+.fin{background:var(--ycab);color:#1c1612}.fin em{color:#1c1612}
+@media(max-width:520px){.q{grid-template-columns:1fr}.q .cat{width:72px}.map{gap:0 10px}.st .bd{padding:10px}.st h3{font-size:16px}.ar{font-size:14px}}
+</style>
+<section class="box q"><div class="cat" data-px="sit"></div><div><b>От чего зависят чаевые?</b>
+<p>Таксопарк хочет поднять доход водителей. Я проверила три гипотезы. В жёлтых такси чаевых больше, но почти вся разница в том, как часто чаевые есть в данных, а не в их размере.</p></div></section>
+
+<section class="box" id="link"><h2>как гипотезы связаны.</h2>
+<div class="map">
+<a class="st" href="#h1"><div class="bar sage"></div><div class="bd"><em>H1</em><h3>Тариф разный в разных боро?</h3><p>Да. Но дело в основном в расстоянии.</p></div></a>
+<a class="st" href="#h2"><div class="bar cab"></div><div class="bd"><em>H2</em><h3>В жёлтых такси чаевые дают чаще?</h3><p>Да, 95,5% поездок против 54,0% в зелёных.</p></div></a>
+<div class="ar">тариф и боро нужно учитывать<span data-px="down"></span></div>
+<div class="ar">разница между цветами есть, но поездки у них разные<span data-px="down"></span></div>
+<a class="st w" href="#h3"><div class="bar rose"></div><div class="bd"><em>H3 = вопрос из H2 + контроль из H1</em><h3>Останется ли разница при одинаковом тарифе и боро?</h3><p>Да, но она меняется: +1,59 $ без контроля, +2,13 $ с тарифом, +1,58 $ с тарифом и боро.</p></div></a>
+<div class="ar w">в H2 почти у половины зелёных чаевые равны 0, поэтому проверяю только поездки с чаевыми<span data-px="down"></span></div>
+<a class="st w fin" href="#end"><div class="bd"><em>вывод</em><h3>Разница почти исчезает: <span style="font:800 1em Nunito,Arial,sans-serif">+0,29&nbsp;$</span></h3></div></a>
+</div></section>
+
+<style>
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
+.hd{display:flex;gap:12px;align-items:center;margin-bottom:12px}.hd h2{margin:0;flex:1}.hd .px{width:64px}
+.hd .tag{font:800 21px/1 Nunito,Arial,sans-serif;border:2px solid var(--line);background:var(--btn);padding:7px 10px}
+dl{margin:0;border:1px dashed var(--line);background:var(--page);padding:10px 12px;font-size:15px}dt{font:800 14px Nunito,Arial,sans-serif;color:var(--accentText)}dd{margin:0 0 8px}dd:last-child{margin:0}
+.seg{display:flex;gap:6px;margin-bottom:12px}
+.seg button{flex:1;min-height:44px;border:1px solid var(--line);background:var(--btn);color:var(--ink);font:700 15px/1.15 Nunito,Arial,sans-serif;cursor:pointer;padding:6px 8px}
+.seg button[aria-pressed=true]{background:var(--accent);color:var(--accentInk);box-shadow:inset 0 -3px 0 rgba(0,0,0,.25)}
+.r{display:grid;grid-template-columns:5.6em 1fr 4.4em;gap:8px;align-items:center;padding:5px 0}
+.r b{font:800 17px Nunito,Arial,sans-serif;text-align:right;white-space:nowrap}
+.tr{height:24px;border:2px solid var(--line);background:var(--page)}.tr i{display:block;height:100%;transition:width .45s steps(12)}
+.more{border-top:1px dashed var(--line);margin-top:16px;padding-top:14px}.more h3{margin-bottom:6px}
+@media(max-width:760px){.two{grid-template-columns:1fr}}
+</style>
+<section class="box" id="h1"><div class="hd"><span class="tag">H1</span><h2>тариф и боро.</h2></div>
+<div class="two"><div>
+<div class="seg" id="s1"><button type="button" aria-pressed="true">средний тариф</button><button type="button" aria-pressed="false">поездка на 5 км</button></div>
+<div id="c1"></div></div>
+<dl><dt>предполагала</dt><dd>средний тариф различается между 4 боро</dd><dt>H0</dt><dd>средний тариф во всех боро одинаковый</dd><dt>проверила</dt><dd>ANOVA и Краскел–Уоллис, 6 344 поездки</dd><dt>получила</dt><dd>F = 396,71, p&nbsp;&lt;&nbsp;0,001, η² = 0,158. Боро объясняет около 16% разброса тарифов, H0 отвергаю</dd></dl></div>
+<div class="more two"><div><h3>Манхэттен дороже?</h3><p>Я думала, что да: туристический район. Получилось наоборот: 11,15 $ против 22,05 $ в остальных боро. Поездки из Манхэттена просто короче.</p></div>
+<div><h3>Это боро или расстояние?</h3><p>В основном расстояние: каждый километр добавляет 1,76 $. При одинаковых 5 км тарифы почти сравнялись. Квинс на 1,32 $ дешевле Бронкса, но без поездок на 0 км и эта разница незначима.</p></div></div></section>
+
+<style>
+.coins{display:grid;grid-template-columns:repeat(20,1fr);gap:3px;margin:8px 0 4px}.coins .px{width:100%}
+.cabh{display:flex;align-items:center;gap:10px}.cabh .px{width:60px}.cabh b{font:800 28px/1 Nunito,Arial,sans-serif}.g+.g{margin-top:16px}
+</style>
+<section class="box" id="h2"><div class="hd"><span class="tag">H2</span><h2>чаевые и цвет такси.</h2></div>
+<div class="two"><div>
+<div class="g"><div class="cabh"><span data-px="ytaxi"></span><b>95,5%</b><span>поездок с чаевыми</span></div><div class="coins" data-n="95" role="img" aria-label="Жёлтые такси: чаевые есть в 95 поездках из 100"></div></div>
+<div class="g"><div class="cabh"><span data-px="gtaxi"></span><b>54,0%</b><span>поездок с чаевыми</span></div><div class="coins" data-n="54" role="img" aria-label="Зелёные такси: чаевые есть в 54 поездках из 100"></div></div>
+<p class="soft">одна монетка = 1 поездка из 100, только оплата картой</p></div>
+<dl><dt>предполагала</dt><dd>у жёлтых такси доля поездок с чаевыми больше, чем у зелёных</dd><dt>H0</dt><dd>доля одинаковая</dd><dt>проверила</dt><dd>χ² и перестановки, 4 544 поездки</dd><dt>получила</dt><dd>разница 41,5 п. п., χ² = 970,88, p&nbsp;&lt;&nbsp;0,001, V = 0,46. Из 5&nbsp;000 перестановок ни одна не дала такой же результат, H0 отвергаю</dd></dl></div>
+<div class="more two"><div><h3>А сами чаевые больше?</h3><p>Да: в среднем 2,97 $ в жёлтых и 1,38 $ в зелёных. Разница 1,59 $.</p></div>
+<div><h3>Почему этого мало?</h3><p>У зелёных поездки дороже: средний тариф 17,13 $ против 13,11 $. А чем больше тариф, тем больше чаевые. Значит, сравнивать нужно при одинаковом тарифе. Это H3.</p></div></div></section>
+
+<style>
+.m{padding:9px 0}.m+.m{border-top:1px dotted var(--hair)}.ml{display:flex;justify-content:space-between;gap:10px;align-items:baseline;font-weight:700}.ml b{font:800 23px/1 Nunito,Arial,sans-serif;white-space:nowrap}
+.ax{position:relative;height:28px;border:2px solid var(--line);background:#fffdf6;margin:6px 0 4px}
+.ax i{position:absolute;left:0;top:0;bottom:0;background:var(--ycab);transition:width .5s steps(14)}
+.ax u{position:absolute;top:50%;height:8px;margin-top:-4px;border:solid #1c1612;border-width:0 2px;background:linear-gradient(#1c1612,#1c1612) center/100% 2px no-repeat;transition:.5s steps(14)}
+.ax s{position:absolute;top:-2px;bottom:-2px;border-right:2px dashed #c9354a}
+#n3{min-height:3em;margin-top:8px}
+</style>
+<section class="box" id="h3"><div class="hd"><span class="tag">H3</span><h2>чаевые при одинаковом тарифе.</h2></div>
+<div class="two"><div>
+<div class="seg" id="s3"><button type="button" aria-pressed="true">все поездки по карте</button><button type="button" aria-pressed="false">только с чаевыми</button></div>
+<h3>насколько в жёлтых чаевых больше</h3><div id="c3"></div><p id="n3" aria-live="polite"></p></div>
+<dl><dt>предполагала</dt><dd>при одинаковом тарифе чаевые у жёлтых больше, чем у зелёных</dd><dt>H0</dt><dd>при одинаковом тарифе чаевые не отличаются</dd><dt>проверила</dt><dd>регрессия tip ~ yellow + fare, потом добавила боро</dd><dt>получила</dt><dd>+2,13 $ (от 1,97 до 2,29), p&nbsp;&lt;&nbsp;0,001, H0 отвергаю</dd><dt>второй метод</dt><dd>чаевые в процентах от тарифа: 25% в жёлтых и 13% в зелёных</dd></dl></div>
+<div class="more two"><div><h3>Почему с тарифом разница выросла?</h3><p>У зелёных поездки дороже, поэтому и чаевые за них должны быть больше. Без учёта тарифа это скрывало часть разницы.</p></div>
+<div><h3>Почему с боро уменьшилась?</h3><p>Жёлтые и зелёные работают в разных боро. Примерно четверть разницы была из-за этого.</p></div></div></section>
+
+<style>
+#end{background:var(--ycab);color:#1c1612;border-color:#1c1612}#end .hd .px{width:84px}#end h2{font-size:clamp(40px,6vw,56px)}
+</style>
+<section class="box" id="end"><div class="hd"><h2>почти вся разница в нулях.</h2><span data-px="gtaxi"></span></div>
+<p>Когда чаевые есть, при одинаковом тарифе в жёлтых оставляют всего на 0,29 $ больше. Почти вся разница из H3 приходит из нулей, которые видно в H2.</p>
+<div class="two"><div><h3>чего данные не показывают</h3><p>Почему стоит ноль. Чаевые могли не дать, а могли дать наличными и не записать. И что дело в самом цвете: пассажиры, водители и время суток не учтены.</p></div>
+<div><h3>что делать менеджеру</h3><p>Сначала проверить, как записываются чаевые, особенно в зелёных такси. До этого не делать вывод, что зелёные водители получают меньше.</p></div></div></section>
+</main>
+<p class="soft" style="margin-top:12px">Гульшат Калбаева · проект модуля 2, Data Science Academy</p>
+</div></div>
+
+<script>{
+const PAL={o:'#3b2a20',w:'#f4ead6',p:'#e9a6a6',e:'#3b2a20',b:'#4d82c4',c:'#c69c6d',k:'#2a2a33',y:'#e6b43a',r:'#d95f6a',m:'#efe4cc',d:'#7a5a43',g:'#6a8540',l:'#b88a5e',s:'#bfe0ee',h:'#fff3c4',n:'#c99526'};
+const sit=['..o.........o....','.owo.......owo...','.owwo.....owwo...','.owwwoooooowwo...','.owwwwwwwwwwwo...','owwwwwwwwwwwwwo..','owwewwwwwwewwwo..','owpwwwwoowwwpwo..','owwwwwwwwwwwwwo..','.owwbbbybbbwwo...','.owwwwwwwwwwwo...','owwwwwwwwwwwwwo.o','owwwwwwwwwwwwwoow','owwowwwwwwowwwoo.','.ooooooooooooo...'];
+const cup=['...o........o...','..owo......owo..','..owwoooooowwo..','..owwwwwwwwwwo..','..owewwwwwwewo..','..owpwwoowwpwo..','.oooooooooooooo.','.ommmmmmmmmmmmoooo','.omdddddddddddmo.o','.ommmmmmmmmmmmo..o','.ommmmrmmrmmmmo..o','.ommmmmrrmmmmmoooo','.ommmmmmmmmmmmo...','..ommmmmmmmmmo....','...oooooooooo.....'];
+const ytaxi=['.........ooo..........','.........oho..........','.....ooooooooooo......','....oosssoossssoo.....','...oossssoosssssoo....','.oooyyyyyooyyyyyyooooo','oyyyyyyyyyyyyyyyyyyyyo','ohykwkwkwkwkwkwkwkwyro','oyywkwkwkwkwkwkwkwkyyo','oyyoooyyyyyyyyyoooyyyo','.oookkkoooooooookkkooo','...okwko.......okwko..','....ooo.........ooo...'];
+const coin=['.ooo.','oyhyo','oyhyo','oyyyo','.ooo.'];
+const S={sit,cup,ytaxi,gtaxi:ytaxi.map(r=>r.replace(/y/g,'g')),coco:sit.map(r=>r.replace(/w/g,'c')),coin,latte:['...oooooo...','..ommmmmmo..','.omllllllmo.','omlwwllwwlmo','omlwwwwwwlmo','omllwwwwllmo','omlllwwlllmo','.omllllllmo.','..ommmmmmo..','...oooooo...'],down:['...ii...','...ii...','...ii...','iiiiiiii','.iiiiii.','..iiii..','...ii...']};
+const px=m=>{const w=Math.max(...m.map(r=>r.length));let s='';m.forEach((row,y)=>[...row].forEach((c,x)=>{if(c!=='.')s+=`<rect x="${x}" y="${y}" width="1.02" height="1.02" fill="${c==='i'?'currentColor':PAL[c]}"/>`}));return `<svg class="px" viewBox="0 0 ${w} ${m.length}" aria-hidden="true">${s}</svg>`};
+document.querySelectorAll('[data-px]').forEach(e=>e.innerHTML=px(S[e.dataset.px]));
+const P=[['sage stitch','cup'],['canvas','ytaxi'],['check',''],['rose stitch','sit'],['cream','gtaxi'],['cab',''],['dots','latte'],['sage stitch','ytaxi'],['canvas','coco'],['rose',''],['cab',''],['cream','coin'],['sage stitch','sit'],['dots',''],['check',''],['canvas','latte']];
+document.getElementById('strip').innerHTML=[...P,...P,...P].map(([c,s])=>`<div class="patch ${c}">${s?px(S[s]):''}</div>`).join('');
+const off='<svg class="px" viewBox="0 0 5 5" aria-hidden="true"><path fill="var(--hair)" d="M1 0h3v1H1zM0 1h1v3H0zM4 1h1v3H4zM1 4h3v1H1z"/></svg>',on=px(coin);
+document.querySelectorAll('.coins').forEach(e=>e.innerHTML=Array.from({length:100},(_,i)=>i<+e.dataset.n?on:off).join(''));
+
+const ru=n=>n.toFixed(2).replace('.',',');
+const B=[['Квинс',25.39,12.37,'#4d82c4'],['Бронкс',21.78,13.69,'#b98088'],['Бруклин',16.46,13.50,'#c69c6d'],['Манхэттен',11.15,13.27,'#6a8540']];
+const c1=document.getElementById('c1');
+c1.innerHTML=B.map(b=>`<div class="r"><span>${b[0]}</span><div class="tr"><i style="background:${b[3]}"></i></div><b></b></div>`).join('');
+const d1=k=>[...c1.children].forEach((r,i)=>{const v=B[i][k+1];r.querySelector('i').style.width=v/26*100+'%';r.querySelector('b').textContent=ru(v)+' $'});
+
+const M=['учтён только цвет','+ тариф','+ тариф и боро'],D=[[[1.59,1.39,1.80],[2.13,1.97,2.29],[1.58,1.38,1.79]],[[.56,.29,.83],[.29,.16,.42],[.31,.15,.47]]];
+const T=['4 544 поездки. Чёрная линия показывает 95%-интервал.','4 103 поездки. Красный пунктир показывает, сколько было на всех поездках по карте.'];
+const c3=document.getElementById('c3'),W=v=>v/2.5*100+'%';
+c3.innerHTML=M.map(m=>`<div class="m"><div class="ml"><span>${m}</span><b></b></div><div class="ax"><i></i><s></s><u></u></div></div>`).join('');
+const d3=k=>{[...c3.children].forEach((r,i)=>{const [v,a,b]=D[k][i],u=r.querySelector('u').style,s=r.querySelector('s').style;r.querySelector('b').textContent='+'+ru(v)+' $';r.querySelector('i').style.width=W(v);u.left=W(a);u.width=W(b-a);s.left=W(D[0][i][0]);s.display=k?'block':'none'});document.getElementById('n3').textContent=T[k]};
+const seg=(id,f)=>{const bs=[...document.getElementById(id).children];bs.forEach((b,i)=>b.addEventListener('click',()=>{bs.forEach((x,j)=>x.setAttribute('aria-pressed',i===j));f(i)}));f(0)};
+seg('s1',d1);seg('s3',d3);
+}</script>
+</body>
+</html>
